@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "savage-dungeon-game",
+    "name": "Savage Dungeon",
     "slug": "savage-dungeon-game",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -33,7 +33,17 @@
           "imageWidth": 76
         }
       ],
-      "expo-audio"
+      "expo-audio",
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/PixelifySans-Regular.ttf",
+            "./assets/fonts/PixelifySans-Bold.ttf",
+            "./assets/fonts/MedievalSharp-Regular.ttf"
+          ]
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

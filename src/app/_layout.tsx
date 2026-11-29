@@ -1,18 +1,42 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { useFonts } from 'expo-font';
+import { Stack, usePathname } from 'expo-router';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+const MENU_ROUTES = ['/', '/settings', '/shop', '/multiplayer'];
 
-SplashScreen.preventAutoHideAsync();
+export default function RootLayout() {
+  const pathname = usePathname();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const [fontsLoaded] = useFonts({
+    'MedievalSharp-Regular': require('@/assets/fonts/MedievalSharp-Regular.ttf'),
+    'PixelifySans-Regular': require('@/assets/fonts/PixelifySans-Regular.ttf'),
+    'PixelifySans-Bold': require('@/assets/fonts/PixelifySans-Bold.ttf'),
+  });
+
+  if (!fontsLoaded) {
+    return (
+      <View style={styles.loading}>
+        <ActivityIndicator
+          color='#D2B48C'
+          size='large'
+        />
+      </View>
+    );
+  }
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <Stack screenOptions={{ headerShown: false }} />
+    </GestureHandlerRootView>
   );
 }
+
+const styles = StyleSheet.create({
+  loading: {
+    flex: 1,
+    backgroundColor: '#2E1A0F',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+});
